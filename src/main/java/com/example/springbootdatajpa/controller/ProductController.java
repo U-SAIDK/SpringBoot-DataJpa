@@ -216,4 +216,22 @@ public class ProductController {
 
         service.deleteProduct(prodId);
     }
+
+
+/// == Get Product by Name ==
+
+@GetMapping("/products/{prodName}")
+  public Product getProductByName(@PathVariable String prodName){
+    return service.getProductByName(prodName);
+}
+
+/// == Get Product by Price ==
+
+    @GetMapping("/products/price/{price}")
+    public List<Product> getProductByPrice(@PathVariable String price){
+        return service.getProductsByPrice(price);
+    }
+
+
+
 }

@@ -125,26 +125,25 @@ public class ProductService {
         repo.save(product);
     }
 
-    /*
-    =========================================================================
-    DELETE PRODUCT
-    =========================================================================
-
-    Spring JDBC:
-    ------------
-
-    DELETE FROM product
-    WHERE prod_id = ?
-
-    Spring Data JPA:
-    ----------------
-
-    repo.deleteById(id)
-
-    =========================================================================
-    */
+/// ==  Delete Product ==
 
     public void deleteProduct(int prodId) {
         repo.deleteById(prodId);
     }
+
+    /// == Get Product by Name (DERIVED QUERY METHODS)  ===
+
+    public Product getProductByName(String prodName){
+      return repo.findByName(prodName);
+    }
+
+    /// === GET PRODUCTS BY PRICE DERIVED QUERY METHODS  ===
+
+    public List<Product> getProductsByPrice(String price){
+        return  repo.findByPrice(price);
+    }
+
+
+
+
 }
